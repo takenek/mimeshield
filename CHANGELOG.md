@@ -6,6 +6,12 @@ semantic versioning.
 ## [Unreleased]
 
 ### Changed
+- CI: Composer 2.11 refuses the masterminds/html5 2.9.0 that every Roundcube 1.7.x release requires
+  (two advisories, fixed in 2.12.0), so every CI job failed from 2026-12-13. CI now ignores exactly
+  those two advisory IDs for the Roundcube test copy; `composer audit` still lists them, and any
+  other advisory still blocks the install. A CI check fails as soon as a version other than 2.9.x is
+  resolved. The plugin itself does not require masterminds/html5 (Roundcube does); the ignore goes
+  once Roundcube allows a fixed version (docs/RELEASING.md, step 1a).
 - README: the Packagist and License badges are files of the repository (`.github/badges/`, the same
   images shields.io draws), linked through `raw.githubusercontent.com`. GitHub's image proxy gave up
   on `img.shields.io` after about four seconds ("504 Error Fetching Resource") whenever it had no
