@@ -32,6 +32,18 @@ Actalis PKCS#12. See docs/INTEROPERABILITY.md for the manual checklist.
 | Code style | `vendor/bin/php-cs-fixer fix --dry-run --config=.php-cs-fixer.dist.php` | |
 | Fixtures | `tests/fixtures/generate.sh` | TEST-ONLY PKI (committed; regenerate any time) |
 
+`composer install` pulls a Roundcube 1.7.x copy, which requires masterminds/html5 ~2.9.0. Composer
+2.11 refuses 2.9.0 because of two advisories fixed in 2.12.0 (checked 2026-12-14). CI ignores exactly
+those two IDs (`HTML5_ADVISORIES` in `.github/workflows/ci.yml`). For a local run, do the same in a
+throw-away Composer home, so that your global Composer configuration keeps blocking them:
+
+```sh
+export COMPOSER_HOME="$(mktemp -d)"
+composer config --global --json policy.advisories.ignore-id \
+  '{"PKSA-hwqc-tm2g-7g35": "Roundcube test copy", "PKSA-cnsr-z4mf-dxg5": "Roundcube test copy"}'
+composer install
+```
+
 E2E/UI requirements: Dovecot with the users alice/bob/mallory/carol@example.test (password
 `testpass`), python3-aiosmtpd, python3-requests (UI: chromium, chromium-driver, python3-selenium);
 `tests/e2e/setup.sh` creates the Roundcube configuration, database, master key and SMTP sink.

@@ -23,7 +23,9 @@ version constraint. `dev-main` is for development only.
    `extra.roundcube.min-version`, `Tool::PHP_MIN_PATCH`, `Tool::PHP_SECURITY_EOL`,
    `Tool::OPENSSL_SECURITY_EOL`, `Tool::CVE_2026_35189_FIXED`, README section 1 and SECURITY.md.
    Do not rely on `composer audit` for this: the Packagist advisory feed does not carry the Roundcube
-   CVEs, and Roundcube is not a Composer dependency of the plugin.
+   CVEs, and Roundcube is not a Composer dependency of the plugin. When a Roundcube release allows
+   masterminds/html5 >= 2.12, remove `HTML5_ADVISORIES` and the two steps that use it from
+   `.github/workflows/ci.yml` (its version check fails CI as soon as another version is resolved).
 2. **CHANGELOG.md**: rename `## [Unreleased]` to `## [X.Y.Z] – YYYY-MM-DD` (semantic versioning;
    any security fix is at least a patch release), add a new empty `## [Unreleased]`, commit – in the
    same commit as the version in `mimeshield.php` (`'version' => 'X.Y.Z'`) and the version badge of
