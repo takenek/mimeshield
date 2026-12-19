@@ -34,34 +34,38 @@ final class Tool
 {
     /**
      * Oldest Roundcube release containing the HTML sanitiser fixes the plugin relies on for decrypted
-     * mail (MS-14; 1.7.5 of 2026-10-19 fixed remote-content blocking bypasses, audit V-01). Update it
+     * mail (MS-14; 1.7.5 of 2026-10-19 fixed remote-content blocking bypasses, audit V-01; 1.7.7 of
+     * 2026-11-23 fixed bypasses of the washtml attribute allow-list, of CSS scoping and of the
+     * remote-content blocking). Update it
      * together with LATEST_KNOWN_ROUNDCUBE and composer.json "min-version" on every core security
      * release: the Packagist advisory feed does not list Roundcube CVEs, so composer audit cannot.
      */
-    private const MIN_SECURE_ROUNDCUBE = '1.7.5';
+    private const MIN_SECURE_ROUNDCUBE = '1.7.7';
 
     /** newest 1.7.x security release known when this plugin version was released (audit V-01) */
-    private const LATEST_KNOWN_ROUNDCUBE = '1.7.5';
+    private const LATEST_KNOWN_ROUNDCUBE = '1.7.7';
 
     /**
-     * First patch release of each PHP branch with the critical request-handling fixes of 2026-10-21
-     * (CVE-2026-109618, CVE-2026-109619) and the date they were published: from that date an older
-     * patch level is a warning, as distributions may backport (audit V-14). Update with PHP releases.
+     * First patch release of each PHP branch with the latest security fixes and the date they were
+     * published (2026-12-17; earlier: the critical request-handling fixes CVE-2026-109618/109619 of
+     * 2026-10-21 in 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12): from that date an older patch level is a
+     * warning, as distributions may backport (audit V-14). Update with PHP releases.
      */
     private const PHP_MIN_PATCH = [
-        '8.2' => ['8.2.35', '2026-10-21'], '8.3' => ['8.3.36', '2026-10-21'],
-        '8.4' => ['8.4.27', '2026-10-21'], '8.5' => ['8.5.12', '2026-10-21'],
+        '8.2' => ['8.2.37', '2026-12-17'], '8.3' => ['8.3.38', '2026-12-17'],
+        '8.4' => ['8.4.29', '2026-12-17'], '8.5' => ['8.5.14', '2026-12-17'],
     ];
 
     /**
      * End of upstream security support per OpenSSL branch (release policy of openssl-library.org,
-     * checked 2026-11-03). Such a branch receives no fixes for the 2026 CMS/PKCS#12 issues unless a
+     * checked 2026-12-19). Such a branch receives no fixes for the 2026 CMS/PKCS#12 issues unless a
      * distribution maintains it, so diag warns from that date (audit V-14; supersedes the F-16 decision
      * to stay silent about 3.1-3.3). Update with OpenSSL releases.
      */
     private const OPENSSL_SECURITY_EOL = [
         '1.1' => '2023-09-11', '3.0' => '2026-09-07', '3.1' => '2025-03-14', '3.2' => '2025-11-23',
-        '3.3' => '2026-04-09', '3.4' => '2026-10-22', '3.6' => '2026-11-01',
+        '3.3' => '2026-04-09', '3.4' => '2026-10-22', '3.5' => '2030-04-08', '3.6' => '2026-11-01',
+        '4.0' => '2027-05-14', '4.1' => '2027-11-23',
     ];
 
     /**
@@ -746,7 +750,7 @@ final class Tool
 
     /**
      * Whether the PHP branch of a version (e.g. "8.1.33") is still within its security support on
-     * $today (Y-m-d) and, from the publication date of the critical fixes in PHP_MIN_PATCH, whether the
+     * $today (Y-m-d) and, from the publication date of the security fixes in PHP_MIN_PATCH, whether the
      * patch level contains them (audit V-14; a distribution backport is not visible in the version).
      * Branches not in the tables (newer releases) give no warning.
      *
@@ -763,7 +767,7 @@ final class Tool
             }
             [$minPatch, $since] = self::PHP_MIN_PATCH[$m[1]] ?? [null, null];
             if ($minPatch !== null && $today >= $since && version_compare($version, $minPatch, '<')) {
-                return [false, sprintf('%s - below %s (critical fixes of %s) unless the distribution backported them', $version, $minPatch, $since)];
+                return [false, sprintf('%s - below %s (security fixes of %s) unless the distribution backported them', $version, $minPatch, $since)];
             }
         }
         return [true, $version];

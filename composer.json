@@ -44,7 +44,7 @@
     },
     "extra": {
         "roundcube": {
-            "min-version": "1.7.5",
+            "min-version": "1.7.7",
             "sql-dir": "SQL"
         }
     },

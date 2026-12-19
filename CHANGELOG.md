@@ -5,6 +5,16 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Security
+- The supported Roundcube minimum is 1.7.7 (`min-version`, `diag`, README, SECURITY.md). Roundcube
+  1.7.7 of 2026-11-23 fixes bypasses of the HTML sanitiser (washtml attribute allow-list, CSS
+  scoping) and of the remote-content blocking, on which the plugin relies for decrypted mail; 1.7.6
+  of 2026-11-09 fixed CSRF, SSRF and injection flaws. Update Roundcube before installing this
+  release through Composer.
+- `diag` warns for PHP below 8.2.37 / 8.3.38 / 8.4.29 / 8.5.14, the security releases of
+  2026-12-17, and knows the end of upstream support of OpenSSL 3.5 (2030-04-08), 4.0 (2027-05-14)
+  and 4.1 (2027-11-23) (`docs/RELEASING.md` step 1a).
+
 ### Added
 - European Portuguese translation (`localization/pt_PT.inc`), contributed by Jorge Lobo (#20), with
   ten wording corrections from the review of that pull request.

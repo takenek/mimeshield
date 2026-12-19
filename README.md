@@ -38,8 +38,8 @@ Documentation: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) ·
 
 | Component | Requirement |
 |---|---|
-| Roundcube | 1.7.5 or later 1.7.x security release (`min-version` 1.7.5: the release of 2026-10-19 fixes bypasses of the remote-content blocking in the core HTML sanitiser - CVE-2026-114722, CVE-2026-114728, CVE-2026-114729 - on which the plugin relies for decrypted mail, and a session deserialization flaw, CVE-2026-114724; tested: see [Compatibility](#9-compatibility)), Elastic skin. Check <https://roundcube.net/news/> for newer security releases (`composer audit` cannot: the Packagist advisory feed does not carry the Roundcube CVEs). `min-version` is enforced only by the Composer plugin installer, and a core installed from Packagist reports `1.7-git`, which passes every 1.7.x threshold (audit N-01): `diag`, which warns below 1.7.5 and notes when a newer release than the one known at the plugin's release date is installed, is the main version control |
-| PHP | 8.1 – 8.5 accepted (composer `php >=8.1 <8.6`); PHP ≥ 8.3 recommended. Run the current patch level of the branch: 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12 of 2026-10-21 fix CVE-2026-109618 and CVE-2026-109619 (critical, in the request-handling layer of every SAPI), 8.1 has no fix. `diag` warns below these levels (or when a distribution backport cannot be told apart) and once a PHP branch is past its security support (audit I-14 decision, V-14) |
+| Roundcube | 1.7.7 or later 1.7.x security release (`min-version` 1.7.7: the release of 2026-11-23 fixes bypasses of the core HTML sanitiser - the washtml attribute allow-list and CSS scoping - and of the remote-content blocking, on which the plugin relies for decrypted mail; 1.7.6 of 2026-11-09 fixed CSRF, SSRF and injection flaws, and 1.7.5 of 2026-10-19 earlier remote-content blocking bypasses, CVE-2026-114722, CVE-2026-114728, CVE-2026-114729, and a session deserialization flaw, CVE-2026-114724; tested: see [Compatibility](#9-compatibility)), Elastic skin. Check <https://roundcube.net/news/> for newer security releases (`composer audit` cannot: the Packagist advisory feed does not carry the Roundcube CVEs). `min-version` is enforced only by the Composer plugin installer, and a core installed from Packagist reports `1.7-git`, which passes every 1.7.x threshold (audit N-01): `diag`, which warns below 1.7.7 and notes when a newer release than the one known at the plugin's release date is installed, is the main version control |
+| PHP | 8.1 – 8.5 accepted (composer `php >=8.1 <8.6`); PHP ≥ 8.3 recommended. Run the current patch level of the branch: 8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 of 2026-12-17 carry the latest security fixes; 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12 of 2026-10-21 fixed CVE-2026-109618 and CVE-2026-109619 (critical, in the request-handling layer of every SAPI), 8.1 has no fix. `diag` warns below the levels of 2026-12-17 (or when a distribution backport cannot be told apart) and once a PHP branch is past its security support (audit I-14 decision, V-14) |
 | PHP extensions | `openssl` (with CMS functions, OpenSSL ≥ 3.0; keep the library loaded by PHP-FPM patched — for CVE-2026-35189 ≥ 3.0.23 / 3.4.8 / 3.5.9 / 3.6.5 / 4.0.3 on the respective branch or a distribution backport; `diag` shows the library version and warns for a branch whose upstream security support has ended - 1.1.1, 3.1, 3.2, 3.3, 3.4, 3.6 and, from 2026-09-07, 3.0 - which is acceptable only as a distribution package with backported fixes), `mbstring`; recommended: `intl` (internationalised domain names), `sodium` (XChaCha20-Poly1305 key store; otherwise AES-256-GCM), `curl` (only for CRL checks) |
 | Database | whatever Roundcube 1.7 supports: MySQL/MariaDB, PostgreSQL, SQLite |
 | OpenSSL CLI | optional, only for converting legacy RC2 PKCS#12 files (`mimeshield_pkcs12_legacy_cli`) |
@@ -226,9 +226,9 @@ for the same message.
 sudo -u www-data plugins/mimeshield/bin/mimeshield.sh diag
 ```
 
-The command checks Roundcube/PHP/OpenSSL versions (warning for Roundcube older than 1.7.5, with a
+The command checks Roundcube/PHP/OpenSSL versions (warning for Roundcube older than 1.7.7, with a
 note when a newer release than the one known at the plugin's release date exists; for PHP below the
-patch level that fixes CVE-2026-109618/109619 - 8.2.35, 8.3.36, 8.4.27, 8.5.12 - or past the end of
+patch level of the security releases of 2026-12-17 - 8.2.37, 8.3.38, 8.4.29, 8.5.14 - or past the end of
 its security support; for an OpenSSL library below the CVE-2026-35189 fix of its branch — 3.0.23,
 3.4.8, 3.5.9, 3.6.5, 4.0.3 — and for an OpenSSL branch whose upstream security support has ended;
 only the upstream version number is visible, so a distribution backport is not detected; the CLI
@@ -413,7 +413,8 @@ controls the web server process can use the keys (inherent to server-side S/MIME
 Tested versions and the exact test results are listed in [docs/TESTING.md](docs/TESTING.md):
 Roundcube 1.7.0, 1.7.1, 1.7.2, 1.7.3, 1.7.4 (git tags; 1.7.4 also as the official signed release
 tarball; since the security remediation of 2026-10-02 the supported minimum was 1.7.4, since
-2026-11-04 it is 1.7.5, whose changelog touches no plugin API used here), PHP 8.1, 8.2, 8.3, 8.4, 8.5, OpenSSL 3.5, MariaDB 11.8, PostgreSQL 17, SQLite 3, Chromium
+2026-11-04 it was 1.7.5, since 2026-12-19 it is 1.7.7; neither changelog touches a plugin API used
+here, and CI runs the integration tests against the Roundcube 1.7.x library Composer resolves), PHP 8.1, 8.2, 8.3, 8.4, 8.5, OpenSSL 3.5, MariaDB 11.8, PostgreSQL 17, SQLite 3, Chromium
 154 for the browser tests. Interoperability status (NSS = Thunderbird's crypto library, gpgsm,
 OpenSSL) is documented in [docs/INTEROPERABILITY.md](docs/INTEROPERABILITY.md) — Microsoft Outlook
 and the Thunderbird application itself were **not** available in the test environment; a manual
