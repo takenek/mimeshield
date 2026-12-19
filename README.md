@@ -343,9 +343,45 @@ was completely written, synced and read back with every existing key line.
 
 ## 5. Upgrade
 
-Replace the plugin files, then run `bin/updatedb.sh --package=mimeshield
---dir=plugins/mimeshield/SQL` and `plugins/mimeshield/bin/mimeshield.sh diag`. Read
-`CHANGELOG.md`. `bin/mimeshield.sh check-keystore` reports private keys still stored in the v1 blob
+Read `CHANGELOG.md` first: a release may raise the required Roundcube version (1.0.4 needs Roundcube
+1.7.7 or later). Check the installed one in the Roundcube directory with
+`php -r 'include "program/include/iniset.php"; echo RCMAIL_VERSION, PHP_EOL;'` and update Roundcube
+first if needed: the Composer plugin installer refuses a plugin release whose `min-version` the
+installed Roundcube does not meet. Back up the database and the Roundcube directory.
+
+**Composer** (installed as in section 2.1), as the owner of the Roundcube files:
+
+```sh
+cd /var/www/roundcube
+composer update takenek/mimeshield                  # stays within your constraint, e.g. ^1.0
+composer show takenek/mimeshield | grep versions    # the new version
+```
+
+If Composer refuses because `masterminds/html5` 2.9.0 is "affected by security advisories": every
+Roundcube 1.7.x release requires that version (checked 2026-12-19), the fix is in 2.12.0, and
+current Composer versions (2.11.4 in the plugin's CI) block it. With Composer 2.11 or later
+(`composer self-update` first) you can accept exactly these two advisories for the Roundcube
+project, as the plugin's CI does, and remove the setting once Roundcube allows a fixed version:
+
+```sh
+composer config --json policy.advisories.ignore-id '{"PKSA-hwqc-tm2g-7g35": "required by Roundcube 1.7.x", "PKSA-cnsr-z4mf-dxg5": "required by Roundcube 1.7.x"}'
+composer update takenek/mimeshield
+composer config --unset policy.advisories.ignore-id    # later, after Roundcube allows html5 >= 2.12
+```
+
+**git**: in `plugins/mimeshield`, `git fetch --tags`, verify the release tag (`git tag -v vX.Y.Z`,
+[docs/RELEASING.md](docs/RELEASING.md) section 3) and `git checkout vX.Y.Z`. **Tarball**: replace
+the plugin files and keep your `plugins/mimeshield/config.inc.php`.
+
+Then, for every installation method, run the schema update and the diagnostics, and reload PHP-FPM
+(or the web server) so that OPcache loads the new files:
+
+```sh
+bin/updatedb.sh --package=mimeshield --dir=plugins/mimeshield/SQL
+plugins/mimeshield/bin/mimeshield.sh diag
+```
+
+`bin/mimeshield.sh check-keystore` reports private keys still stored in the v1 blob
 format of the first builds (one data key shared by both AEAD algorithms): run `rotate` once (section
 4, also with an unchanged master key) to re-encrypt them in the current per-algorithm format (audit
 N-04).
