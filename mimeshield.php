@@ -145,7 +145,7 @@ class mimeshield extends rcube_plugin
         return [
             'name' => 'MIME Shield',
             'vendor' => 'TaKeN.PL Usługi Informatyczne Marek Królikowski',
-            'version' => '1.0.3',
+            'version' => '1.0.4',
             'license' => 'GPL-3.0-or-later',
             'uri' => 'https://github.com/takenek/mimeshield',
         ];

@@ -111,8 +111,8 @@ Only the latest release receives security fixes.
 * The database schema of the plugin must be current: while it is missing or outdated, sending or
   saving a draft that is expected to be signed or encrypted is refused (fail closed).
 * Decrypted HTML is rendered by Roundcube core: run a Roundcube release with current security fixes
-  (≥ 1.7.5; check <https://roundcube.net/news/> for newer ones) on a PHP patch level with current
-  security fixes (≥ 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12, or a distribution backport) and keep the
+  (≥ 1.7.7; check <https://roundcube.net/news/> for newer ones) on a PHP patch level with current
+  security fixes (≥ 8.2.37 / 8.3.38 / 8.4.29 / 8.5.14, or a distribution backport) and keep the
   OpenSSL library used by PHP-FPM patched and on a supported branch. Certificates embedded in
   received signatures or uploaded in PKCS#12 files are parsed by OpenSSL after the plugin's
   pre-check, which covers the published trigger of CVE-2026-35189 only: use an OpenSSL library with
@@ -136,8 +136,8 @@ See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) for the full threat model and
   `/etc/resolv.conf` or a local caching resolver - required, `diag` checks it). A proxy REQUIRES
   the allow-list: without it CRL checking is disabled and every status is "unknown" (V-12).
 * Run a PHP branch with security support at its current patch level (PHP >= 8.3 recommended;
-  `diag` warns below 8.2.35 / 8.3.36 / 8.4.27 / 8.5.12 and for unsupported branches, V-14), and
-  Roundcube ≥ 1.7.5 (V-01).
+  `diag` warns below 8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 and for unsupported branches, V-14), and
+  Roundcube ≥ 1.7.7 (V-01).
 * Keep the master key file, the CA bundle and intermediate bundles owned by root or the PHP user
   and not writable by others (`diag` and the log warn for foreign owners; a world-writable trust
   bundle is refused, V-10). Prefer the key file to `mimeshield_master_key_env`: an environment

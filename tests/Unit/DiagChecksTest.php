@@ -56,25 +56,26 @@ final class DiagChecksTest extends TestCase
     }
 
     /**
-     * Audit V-14: from the publication date of the critical fixes (2026-10-21) a lower patch level of a
-     * supported branch is a warning; before that date it is not (the fixes did not exist).
+     * Audit V-14: from the publication date of the security fixes in Tool::PHP_MIN_PATCH (2026-12-17) a
+     * lower patch level of a supported branch is a warning; before that date it is not (the fixes did
+     * not exist).
      *
      * @return iterable<string, array{0: string, 1: string, 2: bool, 3: string}>
      */
     public static function phpPatchLevels(): iterable
     {
         // [version, today, OK?, minimum named in the warning]
-        yield '8.4.26 after the fixes' => ['8.4.26', '2026-11-04', false, '8.4.27'];
-        yield '8.4.26 before the fixes' => ['8.4.26', '2026-10-20', true, ''];
-        yield '8.4.26 on the day' => ['8.4.26', '2026-10-21', false, '8.4.27'];
-        yield '8.4.27' => ['8.4.27', '2026-11-04', true, ''];
+        yield '8.4.28 after the fixes' => ['8.4.28', '2026-12-19', false, '8.4.29'];
+        yield '8.4.28 before the fixes' => ['8.4.28', '2026-12-16', true, ''];
+        yield '8.4.28 on the day' => ['8.4.28', '2026-12-17', false, '8.4.29'];
+        yield '8.4.29' => ['8.4.29', '2026-12-19', true, ''];
         yield '8.4.30' => ['8.4.30', '2027-01-01', true, ''];
-        yield '8.2.34' => ['8.2.34', '2026-11-04', false, '8.2.35'];
-        yield '8.3.35' => ['8.3.35', '2026-11-04', false, '8.3.36'];
-        yield '8.5.11' => ['8.5.11', '2026-11-04', false, '8.5.12'];
-        yield '8.5.12' => ['8.5.12', '2026-11-04', true, ''];
-        yield 'distribution suffix below' => ['8.4.26-1+deb13u1', '2026-11-04', false, '8.4.27'];
-        yield '8.1 is reported as EOL, not by patch level' => ['8.1.33', '2026-11-04', false, ''];
+        yield '8.2.36' => ['8.2.36', '2026-12-19', false, '8.2.37'];
+        yield '8.3.37' => ['8.3.37', '2026-12-19', false, '8.3.38'];
+        yield '8.5.13' => ['8.5.13', '2026-12-19', false, '8.5.14'];
+        yield '8.5.14' => ['8.5.14', '2026-12-19', true, ''];
+        yield 'distribution suffix below' => ['8.4.28-1+deb13u1', '2026-12-19', false, '8.4.29'];
+        yield '8.1 is reported as EOL, not by patch level' => ['8.1.33', '2026-12-19', false, ''];
         yield '8.6 unknown branch' => ['8.6.0', '2027-01-01', true, ''];
     }
 
@@ -85,7 +86,7 @@ final class DiagChecksTest extends TestCase
         self::assertSame($ok, $isOk, $msg);
         self::assertStringStartsWith($version, $msg);
         if ($minimum !== '') {
-            self::assertSame($version . ' - below ' . $minimum . ' (critical fixes of 2026-10-21) unless the distribution backported them', $msg);
+            self::assertSame($version . ' - below ' . $minimum . ' (security fixes of 2026-12-17) unless the distribution backported them', $msg);
         }
     }
 
@@ -99,14 +100,15 @@ final class DiagChecksTest extends TestCase
     public static function roundcubeVersions(): iterable
     {
         // [version, OK?, needle of the text, second warning]
-        yield '1.7.5' => ['1.7.5', true, '1.7.5', null];
+        yield '1.7.7' => ['1.7.7', true, '1.7.7', null];
         yield '1.7.9' => ['1.7.9', true, '1.7.9', null];
         yield '1.8.0' => ['1.8.0', true, '1.8.0', null];
-        yield '1.7.4' => ['1.7.4', false, 'older than 1.7.5 (security releases): update Roundcube', null];
-        yield '1.7.0' => ['1.7.0', false, 'older than 1.7.5', null];
-        yield '1.6.20' => ['1.6.20', false, 'older than 1.7.5', null];
+        yield '1.7.6' => ['1.7.6', false, 'older than 1.7.7 (security releases): update Roundcube', null];
+        yield '1.7.5' => ['1.7.5', false, 'older than 1.7.7', null];
+        yield '1.7.0' => ['1.7.0', false, 'older than 1.7.7', null];
+        yield '1.6.20' => ['1.6.20', false, 'older than 1.7.7', null];
         yield 'git' => ['1.7-git', false, 'not a release version', null];
-        yield 'unknown' => ['unknown', false, 'verify that it contains the fixes of 1.7.5', null];
+        yield 'unknown' => ['unknown', false, 'verify that it contains the fixes of 1.7.7', null];
     }
 
     #[DataProvider('roundcubeVersions')]
@@ -123,12 +125,12 @@ final class DiagChecksTest extends TestCase
     {
         $root = dirname(__DIR__, 2);
         $composer = json_decode((string) file_get_contents($root . '/composer.json'), true);
-        self::assertSame('1.7.5', $composer['extra']['roundcube']['min-version'], 'composer.json min-version must follow Tool::MIN_SECURE_ROUNDCUBE');
+        self::assertSame('1.7.7', $composer['extra']['roundcube']['min-version'], 'composer.json min-version must follow Tool::MIN_SECURE_ROUNDCUBE');
         self::assertTrue(Tool::roundcubeVersionStatus($composer['extra']['roundcube']['min-version'])[0]);
         foreach (['README.md', 'SECURITY.md'] as $doc) {
             $text = (string) file_get_contents($root . '/' . $doc);
-            self::assertStringContainsString('1.7.5', $text, $doc . ' must name the current minimum');
-            self::assertStringNotContainsString('≥ 1.7.4', $text, $doc . ' still names the old minimum');
+            self::assertStringContainsString('1.7.7', $text, $doc . ' must name the current minimum');
+            self::assertStringNotContainsString('≥ 1.7.5', $text, $doc . ' still names the old minimum');
         }
     }
 

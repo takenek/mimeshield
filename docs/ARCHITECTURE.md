@@ -403,7 +403,7 @@ reservation is committed before KDF work. Storage failures block import; no sche
   (inode/device) before the `--append` rename.
 * MS-13: `TrustStore` and `MasterKeyProvider` are built from `MimeShield\Config` (user preferences
   named like administrator options are ignored).
-* MS-14/MS-15: `min-version` 1.7.4 (1.7.5 since 2026-11-04, V-01); `diag` reports the Roundcube
+* MS-14/MS-15: `min-version` 1.7.4 (1.7.5 since 2026-11-04, 1.7.7 since 2026-12-19, V-01); `diag` reports the Roundcube
   release and the OpenSSL library loaded by the SAPI (warning below 3.5.9 on the 3.5 branch).
 
 ## 8c. Remediation of the final security report (2026-10-03, IDs F-xx)
@@ -497,9 +497,9 @@ accepted risks") and in "Deliberate ... (audit X decision 2026-10-03)" comments 
 Release 1.0.3. The review re-read the whole code base after the 2026-10 remediations; its accepted
 findings and the decisions on them are listed in SECURITY.md ("Design decisions", second table).
 
-* V-01: `Tool::MIN_SECURE_ROUNDCUBE` / `LATEST_KNOWN_ROUNDCUBE` = 1.7.5 (`roundcubeVersionStatus()`
+* V-01: `Tool::MIN_SECURE_ROUNDCUBE` / `LATEST_KNOWN_ROUNDCUBE` = 1.7.7, 1.7.5 until 1.0.3 (`roundcubeVersionStatus()`
   adds a WARN when a newer release than the known one is installed - the table must be updated with
-  every plugin release, `docs/RELEASING.md` step 1a); `composer.json` `min-version` 1.7.5;
+  every plugin release, `docs/RELEASING.md` step 1a); `composer.json` `min-version` 1.7.7;
   `DiagChecksTest` fails when the manifest, README or SECURITY.md drift from the constant.
 * V-02/V-04: `SharedCacheCrlNumberStore` writes `cache_shared` rows itself (JSON `{"n": hex,
   "t": unix}`, validated on read - no `unserialize()` of table content). `put()` runs in a
@@ -543,9 +543,10 @@ findings and the decisions on them are listed in SECURITY.md ("Design decisions"
   `mimeshield_revocation_allow_hosts`; logged as error, `diag` FAIL.
 * V-13: INFO log lines of `SettingsUi` and `mimeshield.php` carry the user-facing label of an
   exception; the sanitised message goes to `Log::debug` only.
-* V-14: `Tool::PHP_MIN_PATCH` (8.2.35 / 8.3.36 / 8.4.27 / 8.5.12, CVE-2026-109618/109619) in
-  `phpSupportStatus()`; `OPENSSL_SECURITY_EOL` in `opensslVersionStatus()` (WARN for 1.1, 3.0 from
-  2026-09-07, 3.1-3.4, 3.6; the CVE check runs first).
+* V-14: `Tool::PHP_MIN_PATCH` (8.2.37 / 8.3.38 / 8.4.29 / 8.5.14 of 2026-12-17; until 1.0.3 8.2.35 /
+  8.3.36 / 8.4.27 / 8.5.12, CVE-2026-109618/109619) in `phpSupportStatus()`; `OPENSSL_SECURITY_EOL` in
+  `opensslVersionStatus()` (WARN for 1.1, 3.0 from 2026-09-07, 3.1-3.4, 3.6, and for 3.5, 4.0 and 4.1
+  from their end-of-support dates; the CVE check runs first).
 * N-04: `check-keystore` prints the number of key blobs still in the v1 format. N-09: `diag` WARN
   when the master key comes from an environment variable. N-10: `.htaccess` (`Require all denied`)
   in `bin/`, `lib/`, `SQL/`, `docs/`, `localization/`, `tests/`. N-12: `LegacyPkcs12Converter::kill()` sends

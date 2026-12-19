@@ -77,6 +77,17 @@ database tests (no Roundcube 1.7.5 installation, browser or database server in t
 the row-locking of the account rate limiter and of the new cRLNumber store is verified on SQLite
 only. The results above remain those of the 1.0.0 matrix.
 
+**Release 1.0.4 (2026-12-19, translations and platform thresholds):** PHPUnit on PHP 8.4.29 with the
+Roundcube 1.7.7 library resolved from Packagist (`MIMESHIELD_RC` scratch installation): Tests: 1482,
+Failures: 0, Skipped: 1 (the Internet test above), including `LocalizationFilesTest` for all 88
+localization files; PHPStan level 6: no errors; `php -l` on every localization file: no errors;
+`composer validate --strict`: valid. The tag is created only after CI (PHP 8.1-8.5, PHPStan) is green
+on the release commit. Not run for this release, by the maintainer's decision of 2026-12-19 as for 1.0.3: the E2E, browser UI
+and interoperability suites and the MariaDB/PostgreSQL database tests. Since 1.0.3 the runtime code
+changed only in the `diag` thresholds (covered by `DiagChecksTest`); the rest are localization files
+(covered by `LocalizationFilesTest`), documentation, tests and CI. The results above remain those of
+the 1.0.0 matrix.
+
 E2E matrix combinations: 1.7.4 × PHP 8.1/8.2/8.3/8.4/8.5 (SQLite); 1.7.0/1.7.1/1.7.2/1.7.3 × PHP 8.4
 (SQLite); 1.7.0 × PHP 8.1 (SQLite); 1.7.4 × PHP 8.4 (MariaDB); 1.7.4 × PHP 8.4 (PostgreSQL); 1.7.4 ×
 PHP 8.1 (MariaDB, `db_prefix = rc_`); 1.7.4 × PHP 8.5 (PostgreSQL, `db_prefix = rc_`); official
