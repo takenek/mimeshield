@@ -1,7 +1,7 @@
 # MIME Shield (`mimeshield`) – S/MIME for Roundcube 1.7
 
 [![CI](https://github.com/takenek/mimeshield/actions/workflows/ci.yml/badge.svg)](https://github.com/takenek/mimeshield/actions/workflows/ci.yml)
-[![Packagist](https://raw.githubusercontent.com/takenek/mimeshield/main/.github/badges/packagist-v1.0.3.svg)](https://packagist.org/packages/takenek/mimeshield)
+[![Packagist](https://raw.githubusercontent.com/takenek/mimeshield/main/.github/badges/packagist-v1.0.4.svg)](https://packagist.org/packages/takenek/mimeshield)
 [![License](https://raw.githubusercontent.com/takenek/mimeshield/main/.github/badges/license.svg)](LICENSE)
 
 MIME Shield adds complete S/MIME support to Roundcube Webmail 1.7.x using only the official plugin

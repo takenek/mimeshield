@@ -5,6 +5,8 @@ semantic versioning.
 
 ## [Unreleased]
 
+## [1.0.4] – 2026-12-19
+
 ### Security
 - The supported Roundcube minimum is 1.7.7 (`min-version`, `diag`, README, SECURITY.md). Roundcube
   1.7.7 of 2026-11-23 fixes bypasses of the HTML sanitiser (washtml attribute allow-list, CSS
