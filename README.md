@@ -20,7 +20,8 @@ API (no changes to Roundcube core):
 * **recipient certificate store** (import, save from signed messages, preferred certificate,
   fingerprint-change warning),
 * **trust validation** against an administrator-defined CA bundle, optional SSRF-safe CRL checks,
-* UI in Settings, Compose and message view (Elastic skin), English and Polish translations,
+* UI in Settings, Compose and message view (Elastic skin) in English and Polish, plus machine
+  translations into 85 further languages of Roundcube 1.7 (see section 10),
 * CLI diagnostics and master-key tools.
 
 Created and maintained by **[Marek Królikowski (TaKeN)](https://github.com/takenek)**,
@@ -420,6 +421,11 @@ checklist is provided.
 
 ## 10. Known limitations
 
+* The translations other than English (`en_US`) and Polish (`pl_PL`) are machine translations,
+  marked as such in their headers. Each was checked by reviewers from two AI model families
+  (meaning, locale variant, terminology, grammar, UI context), not by a native speaker; corrections
+  are welcome as pull requests to `localization/<language>.inc` (keep the keys and `$placeholders`
+  of `en_US.inc`; `tests/Unit/LocalizationFilesTest.php` checks them).
 * No RFC 9788 header protection (subjects are not encrypted); no OCSP; no opaque-signing option for
   outgoing mail; no S/MIME for skins other than Elastic; SmtpUTF8Mailbox (internationalised local
   parts) not supported.
