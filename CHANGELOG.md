@@ -5,6 +5,12 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Changed
+- README section 5 (Upgrade): step-by-step instructions for Composer, git and tarball installations
+  (check the required Roundcube version first, `composer update takenek/mimeshield`, schema update,
+  `diag`, PHP-FPM reload), and what to do when Composer refuses Roundcube's masterminds/html5 2.9.0
+  because of its security advisories.
+
 ## [1.0.4] – 2026-12-19
 
 ### Security
