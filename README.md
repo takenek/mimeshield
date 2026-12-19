@@ -421,11 +421,12 @@ checklist is provided.
 
 ## 10. Known limitations
 
-* The translations other than English (`en_US`) and Polish (`pl_PL`) are machine translations,
-  marked as such in their headers. Each was checked by reviewers from two AI model families
-  (meaning, locale variant, terminology, grammar, UI context), not by a native speaker; corrections
-  are welcome as pull requests to `localization/<language>.inc` (keep the keys and `$placeholders`
-  of `en_US.inc`; `tests/Unit/LocalizationFilesTest.php` checks them).
+* The translations other than English (`en_US`), Polish (`pl_PL`) and European Portuguese
+  (`pt_PT`, contributed by Jorge Lobo) are machine translations, marked as such in their headers.
+  Each was checked by reviewers from two AI model families (meaning, locale variant, terminology,
+  grammar, UI context), not by a native speaker; corrections are welcome as pull requests to
+  `localization/<language>.inc` (keep the keys and `$placeholders` of `en_US.inc`;
+  `tests/Unit/LocalizationFilesTest.php` checks them).
 * No RFC 9788 header protection (subjects are not encrypted); no OCSP; no opaque-signing option for
   outgoing mail; no S/MIME for skins other than Elastic; SmtpUTF8Mailbox (internationalised local
   parts) not supported.
