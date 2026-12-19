@@ -5,6 +5,16 @@ semantic versioning.
 
 ## [Unreleased]
 
+### Added
+- Translations into 85 further languages of Roundcube 1.7 (`localization/<language>.inc`), all but
+  European Portuguese, which is proposed separately as a human translation (#20). They are machine
+  translations, each checked by reviewers from two AI model families and marked as such
+  in its header; corrections by native speakers are welcome. A new test, `LocalizationFilesTest`,
+  checks every localization file: only plain single-quoted string assignments (Roundcube includes
+  these files as PHP code), exactly the keys and the `$placeholders` of `en_US.inc`, and no control
+  characters, zero-width spaces, word joiners, tag characters or bidi embedding/override/isolate
+  characters anywhere in the file.
+
 ### Changed
 - CI: Composer 2.11 refuses the masterminds/html5 2.9.0 that every Roundcube 1.7.x release requires
   (two advisories, fixed in 2.12.0), so every CI job failed from 2026-12-13. CI now ignores exactly
